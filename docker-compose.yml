@@ -1,0 +1,16 @@
+services:
+  frontend:
+    build: ../forge-frontend
+    ports:
+      - "3000:3000"
+    env_file: .env.frontend
+    depends_on:
+      - backend
+
+  backend:
+    build: ../forge-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../forge-backend:/app # Hot reload for Agno agents
+    env_file: .env.backend
